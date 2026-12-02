@@ -1,0 +1,96 @@
+{
+  "FNO-v3": {
+    "dt": 1.0,
+    "unit": "simulation-time units",
+    "source": "https://arxiv.org/abs/2010.08895; public configuration nu=1e-3, T=50 with 50 stored frames; local evaluation file has 50 adjacent frames"
+  },
+  "FNO-v4": {
+    "dt": 0.6,
+    "unit": "simulation-time units",
+    "source": "https://arxiv.org/abs/2010.08895; public configuration nu=1e-4, T=30 with 50 stored frames; local evaluation file has 50 adjacent frames"
+  },
+  "FNO-v5": {
+    "dt": 1.0,
+    "unit": "simulation-time units",
+    "source": "https://arxiv.org/abs/2010.08895; public configuration nu=1e-5, T=20 with 20 stored frames; local evaluation file has 20 adjacent frames"
+  },
+  "PA-NS": {
+    "dt": 1.5,
+    "unit": "simulation-time units",
+    "source": "https://github.com/pdearena/pdearena/blob/main/pdedatagen/configs/navierstokes2dsmoke.yaml; evaluation toggle 3 uses the 56-frame conditioned reader and provider dt dataset is 1.5"
+  },
+  "PA-NSC": {
+    "dt": 6.0,
+    "unit": "simulation-time units",
+    "source": "https://github.com/pdearena/pdearena/blob/main/pdedatagen/navier_stokes.py; evaluation toggle 4 uses the 14-frame unconditioned reader and provider dt dataset is 6.0 after sample_rate=4"
+  },
+  "PA-SWE": {
+    "dt": null,
+    "unit": "h",
+    "source": "https://huggingface.co/datasets/pdearena/ShallowWater-2D; provider NetCDF time coordinate has units hours and adjacent stored timestamps differ by 5 or 6 hours; local reader preserves all 88 adjacent frames",
+    "cadence": "5 or 6 h",
+    "duration_kind": "minimum and maximum over all valid starting frames",
+    "durations": {
+      "5": [27, 28],
+      "10": [54, 55],
+      "20": [109, 110]
+    }
+  },
+  "PB-CNSH": {
+    "dt": 0.05,
+    "unit": "simulation-time units",
+    "source": "https://github.com/pdebench/PDEBench/blob/main/pdebench/data_gen/data_gen_NLE/CompressibleFluid/config/args/2D_Multi_Turb.yaml; dt_save=0.05 and local evaluation retains all 21 frames"
+  },
+  "PB-CNSL": {
+    "dt": 0.05,
+    "unit": "simulation-time units",
+    "source": "https://github.com/pdebench/PDEBench/blob/main/pdebench/data_gen/data_gen_NLE/CompressibleFluid/config/args/2D_Multi_Rand.yaml; dt_save=0.05 and local evaluation retains all 21 frames"
+  },
+  "PB-SWE": {
+    "dt": 0.01,
+    "unit": "s",
+    "source": "https://github.com/pdebench/PDEBench/blob/main/pdebench/data_gen/configs/radial_dam_break.yaml; T_end=1 with 100 intervals/101 frames, corroborated by the provider dataset metadata"
+  },
+  "W-AM": {
+    "dt": 0.25,
+    "unit": "s",
+    "source": "https://polymathic-ai.org/the_well/datasets/active_matter/; provider stored-frame interval is 0.25 s and local evaluation retains all 81 frames"
+  },
+  "W-GS": {
+    "dt": 100.0,
+    "unit": "s",
+    "source": "https://polymathic-ai.org/the_well/datasets/gray_scott_reaction_diffusion/; provider stored-frame interval is 10 s, and exact remote/local array matching shows local frame j equals public frame 10*j+1"
+  },
+  "W-RB": {
+    "dt": 0.25,
+    "unit": "simulation-time units",
+    "source": "https://polymathic-ai.org/the_well/datasets/rayleigh_benard/; provider records 200 snapshots over 50 simulation-time units at interval 0.25 and local evaluation retains all frames"
+  },
+  "W-SF": {
+    "dt": 0.1,
+    "unit": "simulation-time units",
+    "source": "https://polymathic-ai.org/the_well/datasets/shear_flow/; provider records 200 snapshots over 20 simulation-time units at interval 0.1 and local evaluation retains all frames"
+  },
+  "W-SWE": {
+    "dt": 1.0,
+    "unit": "h",
+    "source": "https://polymathic-ai.org/the_well/datasets/planetswe/; provider stores hourly snapshots and the local 1008-frame segments preserve adjacency"
+  },
+  "W-TR": {
+    "dt": 1.597033,
+    "unit": "simulation-time units",
+    "source": "https://polymathic-ai.org/the_well/datasets/turbulent_radiative_layer_2D/; provider stored-frame interval is 1.597033 and local evaluation retains all 101 frames"
+  },
+  "W-VE": {
+    "dt": null,
+    "unit": "simulation-time units",
+    "source": "https://polymathic-ai.org/the_well/datasets/viscoelastic_instability/; provider time arrays and local per-trajectory time labels give cadence 1 for AH/CAR/EIT and 4 for transition trajectories",
+    "cadence": "1 or 4 simulation-time units",
+    "duration_kind": "two trajectory-specific endpoint values, not a continuous range",
+    "durations": {
+      "5": [5, 20],
+      "10": [10, 40],
+      "20": [20, 80]
+    }
+  }
+}

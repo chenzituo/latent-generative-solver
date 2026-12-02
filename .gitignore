@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.pth
+*.pt
+*.safetensors
+*.h5
+slurm-*.out
+eval_rebuttal/results/
+eval_rebuttal/logs/
+models/
+vae_models/

@@ -1,0 +1,11 @@
+# Runtime dependencies for LGS training, evaluation and inference.
+# Tested with Python 3.8.13, torch 2.4.1+cu121, flash-attn 2.7.0, transformers 4.46.3.
+torch>=2.0
+flash-attn>=2.0      # attention layers use flash_attn.modules.mha.MHA (CUDA GPU required)
+transformers>=4.30   # cosine schedule with warmup
+numpy
+h5py
+matplotlib
+tqdm
+safetensors>=0.4     # released checkpoints
+huggingface_hub>=0.20

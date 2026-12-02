@@ -1,0 +1,180 @@
+# LGS unified-corpus channel map (c3p128).
+#
+# All 16 systems are normalized to a 3-channel × 128×128 spatial layout.
+# Systems with fewer native fields are padded with zero-valued channels;
+# systems with native vector fields fill (c0,c1,c2) directly. `rand_gen()` is
+# used for flow/noise scalars returned by dataset samples, not channel padding.
+# Channel ordering is determined by the per-system `read_X(...)` function.
+#
+# Spatial shape  : 128 × 128 (paper c3p128)
+# Frame stride   : 5 frames per training sample
+# Dtype on disk  : float16
+# Train/val/test : 8 / 1 / 1
+
+systems:
+
+  # ── FNO-v family (single scalar field u; c1,c2 zero padded) ─────────
+  FNO-v3:
+    source: fno
+    reader: read_fnov(mode='3')
+    native_channels: [u]
+    c3p128:
+      c0: u
+      c1: zero
+      c2: zero
+
+  FNO-v4:
+    source: fno
+    reader: read_fnov(mode='4')
+    native_channels: [u]
+    c3p128:
+      c0: u
+      c1: zero
+      c2: zero
+
+  FNO-v5:
+    source: fno
+    reader: read_fnov(mode='5')
+    native_channels: [u]
+    c3p128:
+      c0: u
+      c1: zero
+      c2: zero
+
+  # ── PDEArena (smoke = NS conditional/unconditional; SWE) ────────────
+  PA-NS:
+    source: pdearena
+    reader: read_pdearena_smoke
+    native_channels: [u, vx, vy]
+    c3p128:
+      c0: u
+      c1: vx
+      c2: vy
+
+  PA-NSC:
+    source: pdearena
+    reader: read_pdearena_smoke_uncond
+    native_channels: [u, vx, vy]
+    c3p128:
+      c0: u
+      c1: vx
+      c2: vy
+
+  PA-SWE:
+    source: pdearena
+    reader: read_pdearena_swe
+    native_channels: [h, vx, vy]
+    c3p128:
+      c0: h
+      c1: vx
+      c2: vy
+
+  # ── PDEBench (compressible NS low/high Mach; SWE; DR) ───────────────
+  PB-CNSL:
+    source: pdebench
+    reader: read_pdebench_cns(mach='low')
+    native_channels: [density, vx, vy]
+    c3p128:
+      c0: density
+      c1: vx
+      c2: vy
+
+  PB-CNSH:
+    source: pdebench
+    reader: read_pdebench_cns(mach='high')
+    native_channels: [density, vx, vy]
+    c3p128:
+      c0: density
+      c1: vx
+      c2: vy
+
+  PB-SWE:
+    source: pdebench
+    reader: read_pdebench_swe
+    native_channels: [h]
+    c3p128:
+      c0: h
+      c1: zero
+      c2: zero
+
+  PB-DR:
+    source: pdebench
+    reader: read_pdebench_dr
+    native_channels: [u]
+    c3p128:
+      c0: u
+      c1: zero
+      c2: zero
+
+  # ── The Well (7 systems) ────────────────────────────────────────────
+  W-GS:
+    source: thewell
+    reader: read_well_grayscott
+    native_channels: [A, B]
+    c3p128:
+      c0: A
+      c1: B
+      c2: zero
+
+  W-AM:
+    source: thewell
+    reader: read_well_activematter
+    native_channels: [conc, vx, vy]
+    c3p128:
+      c0: conc
+      c1: vx
+      c2: vy
+
+  W-SWE:
+    source: thewell
+    reader: read_well_planetswe
+    native_channels: [height, vx, vy]
+    c3p128:
+      c0: height
+      c1: vx
+      c2: vy
+
+  W-RB:
+    source: thewell
+    reader: read_well_rayleighbenard
+    native_channels: [buoyancy, vx, vy]
+    c3p128:
+      c0: buoyancy
+      c1: vx
+      c2: vy
+
+  W-SF:
+    source: thewell
+    reader: read_well_shearflow
+    native_channels: [tracer, vx, vy]
+    c3p128:
+      c0: tracer
+      c1: vx
+      c2: vy
+
+  W-TR:
+    source: thewell
+    reader: read_well_turrad
+    native_channels: [rho, vx, vy]
+    c3p128:
+      c0: rho
+      c1: vx
+      c2: vy
+
+  W-VE:
+    source: thewell
+    reader: read_well_viscoelastic
+    native_channels: [czz, vx, vy]
+    c3p128:
+      c0: czz
+      c1: vx
+      c2: vy
+
+# Padding policy:
+#   - "zero" channels are allocated explicitly with torch.zeros(...) by the
+#     FNO, PDEBench SWE/DR, and Well Gray-Scott dataset wrappers.
+#   - utils.rand_gen() produces k/t flow-noise scalars and is unrelated to
+#     channel padding.
+
+# Sampling weights (per-system) and 8/1/1 split are controlled by build_corpus.py
+# via DistributedWeightedSampler (see latent_db/pygpt_dataset.py and dataset.py).
